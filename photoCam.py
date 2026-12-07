@@ -364,8 +364,8 @@ class PVCAM(QWidget):
         hMainLayout=QHBoxLayout()
         
         if self.light==False:
-            from visu import SEEELECTRONS
-            self.visualisation=SEEELECTRONS(parent=self,name=self.nbcam,**self.kwds) ## Widget for visualisation and tools  self.confVisu permet d'avoir plusieurs camera et donc plusieurs fichier ini de visualisation
+            from visu import SEE
+            self.visualisation=SEE(parent=self,name=self.nbcam,**self.kwds) ## Widget for visualisation and tools  self.confVisu permet d'avoir plusieurs camera et donc plusieurs fichier ini de visualisation
         else:
             from visu import SEELIGHT
             
