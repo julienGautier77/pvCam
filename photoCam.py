@@ -177,8 +177,8 @@ class PVCAM(QWidget):
             # self.cam.setParameter("TriggerDetermination", int(1))
             self.dimx = self.cam.sensor_size[0] 
             self.dimy = self.cam.sensor_size[1] 
-            self.dimx=2400
-            self.dimy=2000
+            # self.dimx=2400
+            # self.dimy=2000
             self.cam.set_roi(0, 0, self.dimx,self.dimy) ## ? strange but full frame doesn't work speed of usb see photometric mail
     #        print('adc',self.cam.getParameter("AdcSpeed"))
     #        print('ShutterTimingMode',self.cam.getParameter("ShutterTimingMode"))
@@ -364,8 +364,8 @@ class PVCAM(QWidget):
         hMainLayout=QHBoxLayout()
         
         if self.light==False:
-            from visu import SEE
-            self.visualisation=SEE(parent=self,name=self.nbcam,**self.kwds) ## Widget for visualisation and tools  self.confVisu permet d'avoir plusieurs camera et donc plusieurs fichier ini de visualisation
+            from visu import SEEELECTRONS
+            self.visualisation=SEEELECTRONS(parent=self,name=self.nbcam,**self.kwds) ## Widget for visualisation and tools  self.confVisu permet d'avoir plusieurs camera et donc plusieurs fichier ini de visualisation
         else:
             from visu import SEELIGHT
             
@@ -400,15 +400,9 @@ class PVCAM(QWidget):
             self.visualisation.addDockWidget(Qt.TopDockWidgetArea,self.dockGain)
             self.visualisation.addDockWidget(Qt.TopDockWidgetArea,self.dockTemp)
             
-            
         hMainLayout.addWidget(self.visualisation)
         self.setLayout(hMainLayout)
         self.setContentsMargins(0, 0, 0, 0)
-        
-        
-        
-        
-        
         
         self.setLayout(hMainLayout)
     
@@ -530,10 +524,10 @@ class PVCAM(QWidget):
     def Display(self,data):
         '''Display data with Visu module
         '''
-        
+
         self.signalData.emit(data)
         # self.visualisation.newDataReceived(self.data) # send data to visualisation widget
-    
+        
     
     
     def open_widget(self,fene):
@@ -724,7 +718,7 @@ class TEMPWIDGET(QWidget):
     def SET(self):
         temp = self.tempVal.value()
         
-        self.cam.temp_setpoint=int(temp*100)
+        self.cam.temp_setpoint=int(temp*1)
         
     
     def closeEvent(self, event):
@@ -962,7 +956,7 @@ if __name__ == "__main__":
     
     appli = QApplication(sys.argv)
     # confpathVisu='C:/Users/Salle-Jaune/Desktop/Python/Princeton/confVisuFootPrint.ini'
-    
+    appli.setStyleSheet(qdarkstyle.load_stylesheet(qt_api='pyqt6'))
     e = PVCAM(camID=None)  
     e.show()
     appli.exec_()       
