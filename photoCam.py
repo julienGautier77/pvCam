@@ -19,7 +19,7 @@ Becarrefull : Change parameter for different camera
 modified 2019/08/13 : add position RSAI motors
 """
 
-__version__='2022.4'
+__version__='2026.12'
 __author__='julien Gautier'
 version=__version__
 
